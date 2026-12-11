@@ -52,7 +52,7 @@ $('saveSale').onclick=async()=>{try{const r=recipes.find(x=>x.id===val('saleReci
 $('saveExpense').onclick=async()=>{try{await save('sh_expenses',{description:val('expenseDesc'),category:val('expenseCat'),amount:Number(val('expenseValue')),payment_method:val('expensePay')})}catch(e){toast(e.message)}};
 $('saveAllocation').onclick=async()=>{try{const amount=Number(val('allocationValue'));if(val('allocationType')==='withdrawal'&&amount>0)if(!confirm('Você definiu retirada pessoal de R$ 0,00 na primeira semana. Deseja registrar mesmo assim?'))return;await save('sh_cash_allocations',{allocation_type:val('allocationType'),amount,description:val('allocationDesc')})}catch(e){toast(e.message)}};
 let currentReport={sales:[],expenses:[],start:'',end:''};
-function dateOnly(v){if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toISOString().slice(0,10)}
+function dateOnly(v){if(!v)return '';const d=new Date(v);if(isNaN(d))return '';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function buildReport(){const start=val('reportStart'),end=val('reportEnd');if(!start||!end||start>end){toast('Informe um período válido.');return}
 const ss=sales.filter(x=>x.status==='completed'&&dateOnly(x.sold_at)>=start&&dateOnly(x.sold_at)<=end);
 const ee=expenses.filter(x=>dateOnly(x.incurred_at)>=start&&dateOnly(x.incurred_at)<=end);
